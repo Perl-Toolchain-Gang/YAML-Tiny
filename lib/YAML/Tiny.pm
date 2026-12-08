@@ -327,7 +327,7 @@ sub _load_scalar {
     my ($self, $string, $indent, $lines) = @_;
 
     # Trim trailing whitespace
-    $string =~ s/\s*\z//;
+    $string =~ s/\s+\z//;
 
     # Explitic null/undef
     return undef if $string eq '~';
