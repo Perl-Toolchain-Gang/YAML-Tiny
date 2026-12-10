@@ -6,7 +6,7 @@ package YAML::Tiny;
 # XXX-XDG Lancaster consensus was that it was sufficient until
 # proven otherwise
 
-our $VERSION = '1.78';
+our $VERSION = '1.79';
 
 #####################################################################
 # The YAML::Tiny API.
