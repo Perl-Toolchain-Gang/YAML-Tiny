@@ -2,6 +2,10 @@ Revision history for YAML-Tiny
 
 {{$NEXT}}
 
+        [FIXED]
+
+        - fix more problematic regexes (CVE-2026-147836, CVE-2026-147837)
+
 1.77    2026-12-08 19:11:51Z
 
         [FIXED]
