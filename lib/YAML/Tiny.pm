@@ -402,7 +402,7 @@ sub _load_array {
             die \"YAML::Tiny found bad indenting in line '$lines->[0]'";
         }
 
-        if ( $lines->[0] =~ /^(\s*\-\s+)[^\'\"]\S*\s*:(?:\s+|$)/ ) {
+        if ( $lines->[0] =~ /^(\s*\-\s+)[^\'\"\s]\S*\s*:(?:\s+|\z)/ ) {
             # Inline nested hash
             my $indent2 = length("$1");
             $lines->[0] =~ s/-/ /;
@@ -438,11 +438,13 @@ sub _load_array {
                 die \"YAML::Tiny failed to classify line '$lines->[0]'";
             }
 
-        } elsif ( $lines->[0] =~ /^\s*\-(\s*)(.+?)\s*\z/ ) {
+        } elsif ( $lines->[0] =~ /^\s*-/ ) {
             # Array entry with a value
-            shift @$lines;
+            $lines->[0] =~ s/^\s*-\s*//;
+            $lines->[0] =~ s/\s+\z//;
             push @$array, $self->_load_scalar(
-                "$2", [ @$indent, undef ], $lines
+                shift @$lines,
+                [ @$indent, undef ], $lines
             );
 
         } elsif ( defined $indent->[-2] and $indent->[-1] == $indent->[-2] ) {
